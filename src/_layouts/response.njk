@@ -1,0 +1,33 @@
+---
+layout: base.njk
+---
+
+<section class="page-info">
+    <h1 class="page-heading">{{ title }}</h1>
+    {% if subtitle %}<h2 class="page-subheading>{{ subtitle }}</h2>{% endif %}
+    <span class="note-metadata"><i class="fa-solid fa-reply"></i> <span class="page-date">{{ date | shortDate }}</span></span>
+    <span class="note-tag-list">
+        {% for tag in tags %}
+        <a class="note-tag" href="/tags/{{ tag }}">{{ tag }}</a>
+        {% endfor %}
+    </span>
+</section>
+<section class="page-content-2">
+    <div class="link-box">
+        <h3 class="box-heading">In response to</h3>
+        {% set res = collections.pages | where("fileSlug", responding_to) %}
+        {% set re = res[0] %}
+        <p><i class="fa-solid fa-reply"></i> <a href="{{ re.url }}">{{ re.data.title }}</a> {% if re.data.author %}by {{ re.data.author }}{% endif %}</p>
+    </div>
+    <div>
+        {% if content_heading %}
+        <h3 class="no-box-heading">{{ content_heading }}</h3>
+        {% endif %}
+        {{ content | safe }}
+    </div>
+    {% include "footer.njk" %}
+</section>
+<section class="page-content-1">
+    {% include "backlinks.njk" %}
+    {% include "reflinks.njk" %}
+</section>

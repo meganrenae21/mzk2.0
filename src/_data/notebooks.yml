@@ -1,0 +1,10 @@
+- name: "Studying Spinoza's Ethics"
+  url: /notebooks/studying-spinozas-ethics.html
+  sections: 
+    - section_name: "Primary Texts"
+      order: 1
+      notes:
+        - slug: spinoza-1677
+          note_order: 1
+        - slug: lord-2010
+          note_order: 2

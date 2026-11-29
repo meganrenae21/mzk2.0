@@ -1,0 +1,12 @@
+<div class="link-box">
+    <h3 class="box-heading">References</h3>
+    {% if references | length > 0 %}
+    <ul>
+        {% for reflink in references %}
+        {% set refs = collections.pages | where("fileSlug", reflink) %}
+        {% set ref = refs[0] %}
+        <li><a href="{{ ref.url }}">{{ ref.data.title }}</a></li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+</div>

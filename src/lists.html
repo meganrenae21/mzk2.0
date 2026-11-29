@@ -1,0 +1,13 @@
+---
+layout: page.njk
+title: Lists
+permalink: lists.html
+---
+
+<div>
+    <ul>
+        {% for list in lists %}
+        <li><a href="{{ list.url }}">{{ list.name }}</a> <strong>[{{ list.notes | length }}]</strong></li>
+        {% endfor %}
+    </ul>
+</div>

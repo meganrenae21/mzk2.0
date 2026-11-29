@@ -1,0 +1,35 @@
+---
+title: "Studying Spinoza's Ethics"
+permalink: /notebooks/studying-spinozas-ethics-{{ pagination.pageNumber }}.html
+layout: page.njk
+pagination:
+  data: notebooks[0].sections
+  size: 1
+  alias: sections
+---
+
+<pre>
+{{ pagination | dump(2) }}
+</pre>
+
+<h3 class="no-box-heading">{{ title }}</h3>
+{% for section in pagination.items %}
+<div class="content-box">
+    <h3 class="box-heading">Section {{ section.order }}</h3>
+    <h4 class="box-heading">{{ section.section_name }}</h4>
+    <ul class="unstyled-list cat-list">
+        {% for pg in section.notes %}
+            {% set notes = collections.pages | where("fileSlug", pg.slug) %}
+            {% set note = notes[0] %}
+            <li>
+                <i class="fa-solid {{ note.data.cat_icon }}"></i>
+                <a href="{{ note.url }}">{{ note.data.title }}</a>
+                {% for tag in note.data.tags %}
+                    <a class="note-tag" href="/tags/{{ tag }}">{{ tag }}</a>
+                {% endfor %}
+            </li>
+        {% endfor %}
+    </ul>
+</div>
+{% endfor %}
+<p>pagination include reached</p>

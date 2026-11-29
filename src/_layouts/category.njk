@@ -1,0 +1,18 @@
+---
+layout: base.njk
+---
+
+<section class="page-info">
+    <h1 class="page-heading">{{ title }}</h1>
+    <span class="cat-def">{{ definition }}</span>
+</section>
+<section class="cat-listing page-content-3">
+    <ul class="unstyled-list cat-list">
+    {% for item in pagination.items %}
+    <li><i class="fa-solid {{ cat_icon }}"></i> <span class="page-date">{{ item.date | shortDate }}</span> <a href="{{ item.url }}">{{ item.data.title }}</a> {% for tag in item.data.tags %}<a class="note-tag" href="/tags/{{ tag }}.html">{{ tag }}</a> {% endfor %}
+    </li>
+    {% endfor %}
+    </ul>
+    {% include "pagination.njk" %}
+    {% include "footer.njk" %}
+</section>

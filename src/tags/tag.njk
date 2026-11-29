@@ -1,0 +1,20 @@
+---
+eleventyExcludeFromCollections: true
+eleventyAllowMissingExtension: true
+layout: tag.njk
+permalink: /tags/{{ tag | slug }}.html
+pagination: 
+  data: collections.tags
+  size: 1
+  alias: tag
+---
+<div>
+<h3 class="no-box-heading">{{ tag }}</h3>
+<ul class="unstyled-list cat-list">
+{% for note in collections.pages %}
+{% if tag in note.data.tags %}
+<li><i class="fa-solid {{ note.data.cat_icon }}"></i> <span class="post-date">{{ note.date | shortDate }}</span> <a href="{{ note.url }}">{{ note.data.title }}</a> </li>
+{% endif %}
+{% endfor %}
+</ul>
+</div>

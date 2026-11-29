@@ -1,0 +1,22 @@
+---
+layout: base.njk
+---
+
+<section class="page-info">
+    <h1 class="page-heading">{{ title }}</h1>
+    <span class="note-metadata"><i class="fa-solid fa-book-bookmark"></i> <span class="page-date">{{ date | shortDate }}</span></span>
+    <span class="note-tag-list">
+        {% for tag in tags %}
+        <a class="note-tag" href="/tags/{{ tag }}.html">{{ tag }}</a> 
+        {% endfor %}
+    </span>
+</section>
+<section class="page-content-3">
+    <div>
+        <h3 class="no-box-heading">Definition</h3>
+        <p>{{ definition | markdown | safe }}</p>
+        {% include "footer.njk" %}
+    </div>
+    {% include "backlinks.njk" %}
+    {% include "reflinks.njk" %}
+</section>

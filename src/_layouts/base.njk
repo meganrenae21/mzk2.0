@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="generator" content="Eleventy" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <script data-search-pseudo-elements src="https://kit.fontawesome.com/1df0fd71fd.js" crossorigin></script>
+        <title>MZK | megan renae</title>
+        <link rel="stylesheet" href="/css/styles.css" />
+    </head>
+    <body>
+        <div class="container">
+            <header role="banner">
+                <a href="/index.html">MZK</a>
+            </header>
+            <div class="console">
+                <nav role="navigation">
+                    <div class="collections-nav">
+                        <span class="nav-link"><i class="fa-solid fa-magnifying-glass"></i><a href="/categories/references.html">references</a></span>
+                        <span class="nav-link"><i class="fa-solid fa-book-bookmark"></i><a href="/categories/definitions.html">definitions</a></span>
+                        <span class="nav-link"><i class="fa-solid fa-quote-left"></i><a href="/categories/marginalia.html">marginalia</a></span>
+                        <span class="nav-link"><i class="fa-solid fa-reply"></i><a href="/categories/responses.html">responses</a></span>
+                        <span class="nav-link"><i class="fa-solid fa-lightbulb"></i><a href="/categories/concepts.html">concepts</a></span>
+                    </div>
+                    <div class="lists-nav">
+                        <span class="nav-link"><i class="fa-solid fa-tag"></i><a href="/tags/">tags</a></span>
+                        <span class="nav-link"><i class="fa-solid fa-list"></i><a href="/lists/">lists</a></span>
+                        <span class="nav-link"><i class="fa-solid fa-book"></i><a href="/notebooks/">notebooks</a></span>
+                    </div>
+                    <div class="meta">
+                        <span class="nav-link"><i class="fa-solid fa-user"></i><a href="/about.html">about</a></span>
+                        <span class="nav-link"><i class="fa-solid fa-globe"></i><a href="/elsewhere.html">elsewhere</a></span>
+                        <span class="nav-link"><i class="fa-solid fa-circle-info"></i><a href="/colophon.html">colophon</a></span>
+                        <span class="nav-link"><i class="fa-solid fa-dollar-sign"></i><a href="/support.html">support</a></span>
+                    </div>
+                </nav>
+                <main role="main">
+                {{ content | safe }}
+                </main>
+            </div>
+        </div>
+    </body>
+</html>

@@ -1,0 +1,13 @@
+---
+layout: base.njk
+---
+
+<section class="page-info">
+    <h1 class="page-heading">{{ title }}</h1>
+    {% if subtitle %}<h2 class="page-subheading">{{ subtitle }}</h2>{% endif %}
+</section>
+<section class="page-content-3">
+    {{ content | safe }}
+    {% include "footer.njk" %}
+</section>
+

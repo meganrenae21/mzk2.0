@@ -1,0 +1,11 @@
+---
+layout: page.njk
+title: Tags
+permalink: tags.html
+---
+
+<div class="tag-flex-box">
+    {% for tag in collections.tags %}
+    <a class="note-tag" href="/tags/{{ tag }}/">{{ tag }}</a>
+    {% endfor %}
+</div>

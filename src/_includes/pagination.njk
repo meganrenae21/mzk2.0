@@ -1,0 +1,9 @@
+<nav class="pagination" aria-label="pagination">
+    <a {% if page.url != pagination.href.first %} href="{{ pagination.href.first }}" {% else %} class="strikethrough" {% endif %}>&lt;&lt; First</a>
+    <a {% if pagination.href.previous %} href="{{ pagination.href.previous }}" {% else %} class="strikethrough" {% endif %}>&lt; Previous</a>
+    {% for pageEntry in pagination.pages %}
+    <a {% if page.url == pagination.hrefs[ loop.index0 ] %} aria-current="page" class="strikethrough" {% else %} href="{{ pagination.hrefs[ loop.index0 ] }}"{% endif %}>{{ loop.index }}</a>
+{% endfor %}
+    <a {% if pagination.href.next %} href="{{ pagination.href.next }}" {% else %} class="strikethrough" {% endif %}>Next &gt;</a>
+    <a {% if page.url != pagination.href.last %} href="{{ pagination.href.last }}" {% else %} class="strikethrough" {% endif %}>Last &gt;&gt;</a>
+</nav>

@@ -1,0 +1,25 @@
+---
+title: "Start Here"
+permalink: /lists/start-here-{{ pagination.pageNumber }}.html
+layout: page.njk
+pagination: 
+  data: lists[0].notes
+  size: 10
+---
+
+<div>
+    <ul class="unstyled-list cat-list">
+        {% for item in pagination.items %}
+            {% set notes = collections.pages | where("fileSlug", item.slug) %}
+            {% set note = notes[0] %}
+            <li>
+                <i class="fa-solid {{ note.data.cat_icon }}"></i> 
+                <a href="{{ note.url }}">{{ note.data.title }}</a> 
+                {% for tag in note.data.tags %}
+                    <a class="note-tag" href="/tags/{{ tag }}">{{ tag }}</a> 
+                {% endfor %}
+            </li>
+        {% endfor %}
+    </ul>
+    {% include "pagination.njk" %}
+</div>

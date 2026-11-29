@@ -1,0 +1,11 @@
+- name: "Start Here"
+  url: /lists/start-here.html
+  notes:
+    - slug: basu-2020
+      order: 1
+    - slug: appleton-2020
+      order: 2
+    - slug: digital-garden
+      order: 3
+    - slug: mzk-terms-of-service
+      order: 4

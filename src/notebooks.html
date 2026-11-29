@@ -1,0 +1,13 @@
+---
+layout: page.njk
+title: Notebooks
+permalink: notebooks.html
+---
+
+<div>
+    <ul>
+        {% for notebook in notebooks %}
+        <li><a href="{{ notebook.url }}"">{{ notebook.name }}</a></li>
+        {% endfor %}
+    </ul>
+</div>

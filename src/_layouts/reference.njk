@@ -1,0 +1,36 @@
+---
+layout: base.njk
+---
+
+<section class="page-info">
+    <h1 class="page-heading">{{ title }}</h2>
+    <h2 class="page-subheading">{{ author }}</h2>
+    <span class="note-metadata"><i class="fa-solid fa-magnifying-glass"></i> <span class="page-date">{{ date | shortDate }}</span></span>
+    <span class="note-tag-list">
+        {% for tag in tags %}
+            <a class="note-tag" href="/tags/{{ tag }}">{{ tag }}</a>
+        {% endfor %}
+    </span>
+</section>
+<section class="page-content-3">
+    <div>
+        <h3 class="no-box-heading">{{ reference_type }}</h3>
+        <p><a href="{{ reference_url }}" class="external-link">{{ title }}</a> by {{ author }}. {% if reference_statement %}{{ reference_statement }}{% endif %}</p>
+    </div>
+    <div class="link-box">
+    <h3 class="box-heading">Cited In</h3>
+ {% set notes = collections.pages | whereIncludes("data.references", 
+ page.fileSlug) %}
+ {% if notes %}
+ <ul>
+  {% for note in notes %}   
+    <li><a href="{{ note.url }}">{{ note.data.title }}</a></li>
+     {% endfor %}
+</ul>
+ {% endif %}
+    </div>
+    {% include "footer.njk" %}
+</section>
+
+
+        

@@ -1,0 +1,32 @@
+---
+layout: base.njk
+---
+
+<section class="page-info">
+    <h1 class="page-heading">{{ title }}</h1>
+    {%if subtitle %}<h2 class="page-subheading">{{ subtitle }}</h2>{% endif %}
+    <span class="note-metadata"><i class="fa-solid fa-quote-left"></i>
+    <span class="page-date">{{ date | shortDate }}</span></span>
+    <span class="note-tag-list">
+        {% for tag in tags %}
+        <a class="note-tag" href="/tags/{{ tag }}">{{ tag }}</a>
+        {% endfor %}
+    </span>
+</section>
+<section class="page-content-2">
+    <div>
+    {% if content_heading %}
+        <h3 class="no-box-heading">{{ content_heading }}</h3>
+    {% endif %}
+    {% if content_quote %}
+        <blockquote class="marginalia-quote">{{ content_quote | markdown | safe }}</blockquote>
+    {% endif %}
+        {{ content | safe }}
+    </div> 
+    {% include "footer.njk" %}
+</section>
+<section class="page-content-1">
+    {% include "backlinks.njk" %}
+    {% include "reflinks.njk" %}
+</section>
+    
